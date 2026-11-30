@@ -18,7 +18,7 @@ Built with Astro, Tailwind CSS, and Cloudflare's edge. Static by default, access
 | `/about` | Nature, origin, structure, culture |
 | `/constitution` | Constitution v0.0.4, in full |
 | `/platforms` | Every platform and agency, with mandates |
-| `/mirror` | The Panso Mirror — Vol. 1, six pieces |
+| `/mirror` | The Panso Mirror — Vol. 1, seven pieces |
 | `/lifecycle` | Public backlog, sprint board, DoR/DoD, rituals |
 | `/standards` | SCLA v0.0.1 and how to adopt it |
 | `/join` | Serve, propose, partner, attend |

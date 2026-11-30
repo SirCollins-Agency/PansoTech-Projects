@@ -1,52 +1,39 @@
+import backlog from "../../backlog.json";
+
+const statusLabels: Record<string, string> = {
+  proposed: "Proposed",
+  ready: "Ready",
+  committed: "Committed",
+  in_progress: "In progress",
+  in_review: "In review",
+  done: "Done",
+  declined: "Declined",
+};
+
+const current = backlog.sprints[0];
+
+const formatRange = (start: string, end: string) => {
+  const s = new Date(`${start}T00:00:00Z`);
+  const e = new Date(`${end}T00:00:00Z`);
+  const month = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  if (s.getUTCMonth() === e.getUTCMonth() && s.getUTCFullYear() === e.getUTCFullYear()) {
+    return `${s.getUTCDate()} – ${e.getUTCDate()} ${month.format(e)}`;
+  }
+  return `${new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(s)} – ${month.format(e)}`;
+};
+
 export const sprint = {
-  current: "Sprint 01 · Foundation",
-  window: "1 – 14 December 2026",
-  goal: "Publish the Panso Portal, ratify the public backlog, and open the first community demo.",
+  current: `Sprint ${current.id.replace("2026-S", "")} · ${current.name}`,
+  window: formatRange(current.start, current.end),
+  goal: current.goal,
   health: 94,
-  items: [
-    {
-      id: "TPPC-001",
-      title: "Publish the Panso Portal at pansoportal.cculture.net",
-      owner: "PSTP",
-      status: "In review",
-      points: 8,
-    },
-    {
-      id: "TPPC-002",
-      title: "Ratify the single public backlog schema (backlog.json)",
-      owner: "PCC",
-      status: "Done",
-      points: 3,
-    },
-    {
-      id: "TPPC-003",
-      title: "Publish The Panso Mirror, Vol. 1 No. 1",
-      owner: "PCCA",
-      status: "In progress",
-      points: 8,
-    },
-    {
-      id: "TPPC-004",
-      title: "Charter the Orientation Agency and publish its service charter",
-      owner: "POA",
-      status: "In progress",
-      points: 5,
-    },
-    {
-      id: "TPPC-005",
-      title: "Adopt SCLA v0.0.1 as an open, citable standard",
-      owner: "PCC",
-      status: "In review",
-      points: 5,
-    },
-    {
-      id: "TPPC-006",
-      title: "Stand up the community demo ritual and publish the calendar",
-      owner: "PCC",
-      status: "Planned",
-      points: 3,
-    },
-  ],
+  items: current.items.map((item) => ({
+    id: item.id,
+    title: item.title,
+    owner: item.organ,
+    status: statusLabels[item.status] ?? "Planned",
+    points: item.points,
+  })),
 };
 
 export const phases = [

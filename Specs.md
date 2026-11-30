@@ -97,7 +97,7 @@ Panso-Tech/
 │  └─ .well-known/security.txt
 ├─ src/
 │  ├─ components/             Header, Footer, Logo, Emblem, cards, CoverArt
-│  ├─ content/mirror/*.md     Editorial pieces (6 in Vol. 1)
+│  ├─ content/mirror/*.md     Editorial pieces (7 in Vol. 1)
 │  ├─ content.config.ts       Zod schema for the Mirror collection
 │  ├─ data/                   site.ts, entities.ts, organs.ts, lifecycle.ts
 │  ├─ layouts/Base.astro      Head, SEO, JSON-LD, header, footer, skip link
@@ -118,7 +118,7 @@ Panso-Tech/
 | `/platforms` | `pages/platforms/index.astro` | Static | Platform and agency index |
 | `/platforms/[slug]` | `pages/platforms/[slug].astro` | Static (7) | Organ mandate and reporting |
 | `/mirror` | `pages/mirror/index.astro` | Static | Magazine index |
-| `/mirror/[slug]` | `pages/mirror/[slug].astro` | Static (6) | Article, author, related |
+| `/mirror/[slug]` | `pages/mirror/[slug].astro` | Static (7) | Article, author, related |
 | `/lifecycle` | `pages/lifecycle.astro` | Static | Sprint board, DoR/DoD, rituals |
 | `/standards` | `pages/standards.astro` | Static | SCLA v0.0.1 and adoption |
 | `/join` | `pages/join.astro` | Static | Roles, FAQ, contact |
