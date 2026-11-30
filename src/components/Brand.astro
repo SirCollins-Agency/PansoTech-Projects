@@ -1,0 +1,36 @@
+---
+import Logo from "./Logo.astro";
+
+type Props = {
+  tone?: "dark" | "light";
+  size?: number;
+  compact?: boolean;
+  class?: string;
+};
+
+const { tone = "dark", size = 40, compact = false, class: className = "" } = Astro.props;
+const dark = tone === "dark";
+---
+
+<span class:list={["inline-flex items-center gap-3.5", className]}>
+  <Logo size={size} tone={dark ? "gold" : "ink"} />
+  <span class:list={["h-9 w-px", dark ? "bg-gradient-to-b from-transparent via-gold/40 to-transparent" : "bg-gradient-to-b from-transparent via-ink/20 to-transparent"]} aria-hidden="true"></span>
+  <span class="flex flex-col leading-none">
+    <span
+      class:list={[
+        "font-display text-[1.18rem] font-semibold leading-none tracking-[0.2em]",
+        dark ? "text-ivory" : "text-ink",
+      ]}
+      >PANSO</span
+    >
+    {!compact && (
+      <span
+        class:list={[
+          "mt-1.5 text-[0.5rem] font-medium uppercase leading-none tracking-[0.31em]",
+          dark ? "text-gold/85" : "text-gold-deep",
+        ]}
+        >Platforms Committee</span
+      >
+    )}
+  </span>
+</span>

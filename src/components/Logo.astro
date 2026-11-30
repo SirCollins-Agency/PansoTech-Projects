@@ -1,11 +1,37 @@
 ---
 type Props = {
   size?: number;
-  tone?: "gold" | "ink";
+  tone?: "gold" | "ink" | "ivory";
+  ring?: boolean;
   class?: string;
 };
-const { size = 36, tone = "gold", class: className = "" } = Astro.props;
-const stroke = tone === "gold" ? "#D8B25C" : "#221A4C";
+
+const { size = 36, tone = "gold", ring = false, class: className = "" } = Astro.props;
+
+/* A unique id keeps gradients and masks isolated when several marks share a page. */
+const uid = Math.random().toString(36).slice(2, 9);
+
+const solid = tone === "ink" ? "#221A4C" : "#F7F2E6";
+const stroke = tone === "gold" ? `url(#gold-${uid})` : solid;
+
+/* Below the weave threshold the mark is drawn solid: at 16–40 px the
+   over-under gaps would read as damage rather than craft. */
+const weave = size >= 56;
+
+/* The eight-point woven star: two lozenges interlaced, one over, one under.
+   Eight points for the eight Panso entities; the weave for a people held together. */
+const underB = [
+  [38.3, 16.8],
+  [47.2, 38.3],
+  [25.7, 47.2],
+  [16.8, 25.7],
+];
+const underA = [
+  [47.2, 25.7],
+  [38.3, 47.2],
+  [16.8, 38.3],
+  [25.7, 16.8],
+];
 ---
 
 <svg
@@ -16,12 +42,37 @@ const stroke = tone === "gold" ? "#D8B25C" : "#221A4C";
   aria-hidden="true"
   class={className}
 >
-  <rect x="3.5" y="3.5" width="57" height="57" rx="16" stroke={stroke} stroke-opacity="0.55" />
-  <rect x="12.5" y="12.5" width="39" height="39" transform="rotate(45 32 32)" stroke={stroke} stroke-width="1.5" />
-  <g stroke={stroke} stroke-width="1.5" stroke-linejoin="round">
-    <path d="M32 15 L49 32 L32 49 L15 32 Z" stroke-opacity="0.45" />
-    <path d="M32 21 L43 32 L32 43 L21 32 Z" />
-    <path d="M32 21 V43 M21 32 H43" stroke-opacity="0.6" />
+  <defs>
+    <linearGradient id={`gold-${uid}`} x1="14" y1="9" x2="50" y2="55" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F9E8BC" />
+      <stop offset="0.38" stop-color="#E4C479" />
+      <stop offset="0.7" stop-color="#D8B25C" />
+      <stop offset="1" stop-color="#B58733" />
+    </linearGradient>
+
+    <mask id={`b-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff" />
+      {underB.map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.05" fill="#000" />)}
+    </mask>
+    <mask id={`a-${uid}`} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+      <rect width="64" height="64" fill="#fff" />
+      {underA.map(([cx, cy]) => <circle cx={cx} cy={cy} r="3.05" fill="#000" />)}
+    </mask>
+  </defs>
+
+  {ring && (
+    <g stroke={stroke} fill="none">
+      <circle cx="32" cy="32" r="29.6" stroke-opacity="0.42" stroke-width="0.9" />
+      <circle cx="32" cy="32" r="28.2" stroke-opacity="0.18" stroke-width="0.6" stroke-dasharray="0.6 3.2" />
+    </g>
+  )}
+
+  <g stroke={stroke} stroke-width="1.7" stroke-linejoin="round" fill="none">
+    <path d="M16.8 16.8H47.2V47.2H16.8Z" mask={weave ? `url(#b-${uid})` : undefined} />
+    <path d="M32 10.5 53.5 32 32 53.5 10.5 32Z" mask={weave ? `url(#a-${uid})` : undefined} />
+    <path d="M32 19.9 44.1 32 32 44.1 19.9 32Z" stroke-width="0.85" stroke-opacity="0.55" />
   </g>
-  <circle cx="32" cy="32" r="3.6" fill={stroke} />
+
+  <path d="M32 28.9 35.1 32 32 35.1 28.9 32Z" fill={stroke} />
+  <circle cx="32" cy="32" r="0.9" fill={tone === "gold" ? "#FCF3D6" : "#FCFAF4"} />
 </svg>

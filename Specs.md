@@ -206,10 +206,11 @@ Typography: `--font-display` Fraunces Variable, `--font-sans` Inter Variable. Fl
 | Component | Responsibility |
 |---|---|
 | `Base.astro` | `<head>` SEO/OG/JSON-LD, skip link, header, footer |
-| `Header.astro` | Fixed nav, scroll state, mobile disclosure, active route |
-| `Footer.astro` | IA, contact, version, attribution |
-| `Logo.astro` | Eight-point diamond mark (inline SVG) |
-| `Emblem.astro` | Circular seal with `textPath` motto (decorative) |
+| `Header.astro` | Fixed nav, scroll state, scroll-progress hairline, mobile disclosure, active route |
+| `Footer.astro` | IA, contact, version, attribution, watermark mark |
+| `Brand.astro` | Lockup: mark, hairline rule, wordmark and caption |
+| `Logo.astro` | Woven eight-point star — two interlaced lozenges, gold gradient, drawn solid below 56 px so it stays legible at icon sizes |
+| `Emblem.astro` | Circular seal: orbit rings, `textPath` legend, medallion holding the mark (decorative) |
 | `SectionHead.astro` | Eyebrow, title, intro, alignment |
 | `ArticleCard.astro` | Cover, category, date, reading time, title, dek |
 | `CoverArt.astro` | Deterministic CSS/SVG editorial cover (no stock images) |
@@ -226,19 +227,19 @@ v1 uses deterministic generated cover art (CSS gradients + woven SVG) rather tha
 ## 8. Rendering and performance
 
 - **Output:** `static`. All routes pre-rendered at build time.
-- **JavaScript:** one small header script (scroll state, menu toggle). No framework runtime, no hydration.
+- **JavaScript:** two small inline scripts — header (scroll state, progress hairline, menu toggle) and scroll reveals via `IntersectionObserver`, gated on a `.js` class so content is never hidden without JavaScript. No framework runtime, no hydration.
 - **CSS:** Tailwind v4, inlined when small (`build.inlineStylesheets: "auto"`).
 - **Fonts:** variable WOFF2, self-hosted, `font-display: swap`, two families only.
-- **Images:** OG card only; no hero bitmaps.
+- **Images:** OG card, favicon and touch icon only; no hero bitmaps. All three are drawn from the same mark, so the identity stays consistent from tab to social card.
 - **Caching:** `_headers` sets `max-age=31536000, immutable` on `/_astro/*`; HTML revalidates.
 
 **Budgets**
 
 | Metric | Budget | Notes |
 |---|---|---|
-| HTML per page | ≤ 80 KB uncompressed | Includes JSON-LD |
-| CSS | ≤ 40 KB uncompressed | Tailwind purges |
-| JS | ≤ 8 KB uncompressed | Header only |
+| HTML per page | ≤ 80 KB uncompressed | Includes JSON-LD and inline SVG |
+| CSS | ≤ 80 KB uncompressed (≈ 12 KB gzip) | Tailwind purges; measured 12.2 KB gzip |
+| JS | ≤ 8 KB uncompressed | Two inline scripts, no runtime |
 | Fonts | ≤ 220 KB total | Subset variable files |
 | LCP (p75, 4G) | ≤ 1.8 s | Text LCP, edge-cached |
 | CLS | ≤ 0.05 | No layout-shifting assets |

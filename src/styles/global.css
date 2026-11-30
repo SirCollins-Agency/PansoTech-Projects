@@ -50,7 +50,22 @@
   h1, h2, h3, h4 {
     @apply font-display;
     font-variation-settings: "SOFT" 20, "WONK" 1;
+    font-optical-sizing: auto;
     text-wrap: balance;
+  }
+
+  /* A fine print grain across the whole page — the tactile detail of paper,
+     never enough to touch legibility. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
   }
 
   p {
@@ -107,6 +122,17 @@
     opacity: 0.7;
   }
 
+  .eyebrow::after {
+    content: "";
+    width: 0.32rem;
+    height: 0.32rem;
+    margin-left: 0.1rem;
+    background: currentColor;
+    transform: rotate(45deg);
+    display: inline-block;
+    opacity: 0.85;
+  }
+
   .eyebrow-invert {
     color: var(--color-gold);
   }
@@ -117,9 +143,27 @@
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink transition duration-200 hover:bg-gold-bright;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-ink transition duration-200;
     letter-spacing: 0.01em;
-    box-shadow: 0 10px 30px -12px rgb(216 178 92 / 0.8);
+    background-image: linear-gradient(175deg, #f8e6b7 0%, #e6c67c 38%, #d8b25c 64%, #c69a44 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.55),
+      inset 0 -1px 0 rgb(122 82 18 / 0.18),
+      0 14px 34px -14px rgb(216 178 92 / 0.75);
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.055) saturate(1.02);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      inset 0 -1px 0 rgb(122 82 18 / 0.18),
+      0 18px 38px -14px rgb(216 178 92 / 0.85);
+  }
+
+  .btn-gold:active {
+    transform: translateY(0);
+    filter: brightness(0.99);
   }
 
   .btn-ink {
@@ -139,6 +183,16 @@
 
   .link-arrow {
     @apply inline-flex items-center gap-2 text-sm font-semibold transition;
+    padding-bottom: 2px;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .link-arrow:hover {
+    background-size: 100% 1px;
   }
 
   .link-arrow::after {
@@ -168,8 +222,10 @@
 
   .veil {
     background:
-      radial-gradient(60rem 40rem at 85% -10%, rgb(87 71 168 / 0.35), transparent 60%),
-      radial-gradient(45rem 30rem at 10% 0%, rgb(216 178 92 / 0.12), transparent 55%),
+      repeating-linear-gradient(90deg, rgb(247 242 230 / 0.028) 0 1px, transparent 1px 8.3333%),
+      radial-gradient(60rem 40rem at 85% -10%, rgb(87 71 168 / 0.38), transparent 60%),
+      radial-gradient(45rem 30rem at 10% 0%, rgb(216 178 92 / 0.13), transparent 55%),
+      radial-gradient(50rem 30rem at 50% 120%, rgb(34 26 76 / 0.55), transparent 70%),
       linear-gradient(180deg, #0b0912 0%, #14102a 55%, #100c1e 100%);
   }
 
@@ -206,6 +262,29 @@
   .prose-panso blockquote {
     @apply my-8 border-l-2 border-gold py-1 pl-6 font-display text-xl italic text-royal;
   }
+
+  /* An opening capital, set like a printed folio. */
+  .prose-panso > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.15em;
+    line-height: 0.76;
+    padding: 0.06em 0.14em 0 0;
+    color: var(--color-royal);
+    font-weight: 500;
+  }
+
+  .hero-grid {
+    background-image: linear-gradient(to right, rgb(247 242 230 / 0.055) 1px, transparent 1px);
+    background-size: calc(100% / 6) 100%;
+    -webkit-mask-image: radial-gradient(72% 82% at 62% 38%, #000 12%, transparent 78%);
+    mask-image: radial-gradient(72% 82% at 62% 38%, #000 12%, transparent 78%);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(216 178 92 / 0.45) 18%, rgb(216 178 92 / 0.45) 82%, transparent);
+  }
 }
 
 @utility text-balance {
@@ -221,6 +300,27 @@
   animation: marquee 40s linear infinite;
 }
 
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+.animate-orbit {
+  animation: orbit 140s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit 100s linear infinite reverse;
+}
+
+@keyframes breath {
+  from { transform: scale(1); opacity: 0.92; }
+  to { transform: scale(1.018); opacity: 1; }
+}
+
+.animate-breathe {
+  animation: breath 14s ease-in-out infinite alternate;
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -230,7 +330,30 @@
   animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Scroll-in detail, gated on JavaScript so the page is never hidden without it. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-breathe { animation: none; }
   .reveal { animation: none; }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -21,9 +21,9 @@ const formatted = date.toLocaleDateString("en-GB", {
 });
 ---
 
-<article class="group">
+<article class="group relative transition-transform duration-500 hover:-translate-y-0.5">
   <a href={`/mirror/${slug}`} class="block" aria-label={`Read: ${title}`}>
-    <CoverArt cover={cover} label={category} aspect={size === "large" ? "wide" : "wide"} class="transition duration-500 group-hover:border-gold/30" />
+    <CoverArt cover={cover} label={category} aspect={size === "large" ? "wide" : "wide"} class="transition duration-500 group-hover:border-gold/40 group-hover:shadow-[0_24px_60px_-28px_rgba(11,9,18,0.6)]" />
   </a>
   <div class="mt-5 flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted">
     <span class="text-gold-deep">{category}</span>

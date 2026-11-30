@@ -224,7 +224,7 @@ The portal should feel like a **royal letterhead, not a government form**.
 | Mood | Dignified, warm, editorial, quietly confident |
 | Palette | Ink `#0B0912`, Royal `#221A4C`, Gold `#D8B25C`, Ivory `#F7F2E6` |
 | Type | Fraunces (display serif) + Inter (interface sans), self-hosted |
-| Motif | Woven line texture, eight-point diamond (the eight entities), circular seal |
+| Motif | Woven line texture; an eight-point star of two interlaced lozenges (the eight entities, held together); a circular seal that carries it |
 | Photography | People-first, consented, captioned with names — never decorative stock |
 | Motion | Restrained: 200–700 ms, honour `prefers-reduced-motion` |
 | Density | Generous margins, short measures (max ~46rem for prose) |

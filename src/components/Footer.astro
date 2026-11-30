@@ -1,4 +1,5 @@
 ---
+import Brand from "./Brand.astro";
 import Logo from "./Logo.astro";
 import { site } from "../data/site";
 
@@ -27,17 +28,16 @@ const columns = [
 
 <footer class="relative overflow-hidden bg-ink text-ivory">
   <div class="pointer-events-none absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-52 -right-40 opacity-[0.045]" aria-hidden="true">
+    <Logo size={620} />
+  </div>
   <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"></div>
 
   <div class="shell relative py-16 lg:py-20">
     <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.1fr]">
       <div>
-        <a href="/" class="flex items-center gap-3">
-          <Logo size={40} />
-          <span class="flex flex-col leading-none">
-            <span class="font-display text-lg font-semibold tracking-[0.16em]">PANSO</span>
-            <span class="mt-1 text-[0.55rem] uppercase tracking-[0.3em] text-gold/80">Portal · TPPC</span>
-          </span>
+        <a href="/" class="inline-flex" aria-label={`${site.name} — home`}>
+          <Brand size={42} />
         </a>
         <p class="mt-6 max-w-xs text-sm leading-relaxed text-ivory/65">
           {site.tagline} A committee of platforms and agencies, pioneering standard community life.
