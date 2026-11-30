@@ -14,9 +14,9 @@ There is a particular kind of homesickness that arrives not when you miss a plac
 
 The Panso Circle exists for that grief and for the work that follows it.
 
-## Belonging is a practice
+## The Reality of Belonging
 
-It is tempting to treat diaspora identity as a possession: something you have because you were born with it, and can lose by neglect. The Circle takes a more demanding view. Belonging is a practice — something you do, weekly, with other people, in a way that can be seen.
+It is tempting to treat diaspora identity as a possession: something you have because you were born with it, and can lose by neglect. The Circle takes a more demanding view: the reality of belonging is a practice — something you do, weekly, with other people, in a way that can be seen.
 
 That practice looks different in Abuja than in Jalingo, in London than in Toronto. But it has the same shape: gather, remember, contribute, and teach.
 
