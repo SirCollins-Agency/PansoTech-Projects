@@ -1,0 +1,203 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { phases, sprint, definitionOfReady, definitionOfDone, metrics } from "../data/lifecycle";
+import { site } from "../data/site";
+
+const statusTone: Record<string, string> = {
+  Done: "bg-sage/10 text-sage border-sage/25",
+  "In review": "bg-gold/15 text-gold-deep border-gold/30",
+  "In progress": "bg-royal/10 text-royal border-royal/25",
+  Planned: "bg-ink/[0.04] text-muted border-line",
+};
+---
+
+<Base
+  title="The Community Lifecycle"
+  description="The public SDLC of The Panso Platforms Committee: one public backlog, two-week sprints, community demos, and retrospectives."
+>
+  <section class="relative overflow-hidden bg-ink pb-20 pt-36 text-ivory lg:pb-24 lg:pt-44">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+    <div class="shell relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
+      <div>
+        <p class="eyebrow eyebrow-invert">Article 3.3 · The community SDLC</p>
+        <h1 class="mt-7 max-w-[17ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+          Work you can<br /><em class="text-gold-bright">watch.</em>
+        </h1>
+        <p class="mt-8 max-w-xl text-[1.02rem] leading-relaxed text-ivory/68">
+          Public backlog → two-week sprints → community demo → retrospective. One cycle, run by every
+          platform and agency, visible to every Panso person.
+        </p>
+      </div>
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10">
+        {metrics.map((m) => (
+          <div class="bg-ink/60 p-6">
+            <dt class="text-[0.58rem] uppercase tracking-[0.18em] text-ivory/55">{m.label}</dt>
+            <dd class="mt-2 font-display text-3xl text-gold-bright">{m.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- CURRENT SPRINT -->
+  <section id="backlog" class="scroll-mt-24 bg-paper py-16 lg:py-24">
+    <div class="shell">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow">Live · Public backlog</p>
+          <h2 class="mt-5 font-display text-3xl text-ink">{sprint.current}</h2>
+          <p class="mt-2 text-sm text-muted">{sprint.window} · Goal: {sprint.goal}</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-full border border-line bg-white px-4 py-2.5">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-sage opacity-60"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-sage"></span>
+          </span>
+          <span class="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink/70">Sprint health {sprint.health}%</span>
+        </div>
+      </div>
+
+      <div class="mt-9 overflow-hidden rounded-2xl border border-line bg-white">
+        <div class="hidden grid-cols-[5.5rem_1fr_6rem_7rem_4rem] gap-4 border-b border-line bg-ivory px-6 py-3 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted md:grid">
+          <span>Item</span>
+          <span>Commitment</span>
+          <span>Owner</span>
+          <span>Status</span>
+          <span class="text-right">Points</span>
+        </div>
+        <ul class="divide-y divide-line">
+          {sprint.items.map((item) => (
+            <li class="grid gap-2 px-6 py-5 md:grid-cols-[5.5rem_1fr_6rem_7rem_4rem] md:items-center md:gap-4">
+              <span class="font-display text-sm text-gold-deep">{item.id}</span>
+              <span class="text-[0.92rem] leading-snug text-ink/85">{item.title}</span>
+              <span class="text-[0.7rem] font-semibold uppercase tracking-[0.12em] text-muted md:text-xs">{item.owner}</span>
+              <span>
+                <span class:list={["inline-flex rounded-full border px-2.5 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.1em]", statusTone[item.status] ?? statusTone.Planned]}>
+                  {item.status}
+                </span>
+              </span>
+              <span class="text-right text-sm text-muted">{item.points}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line bg-ivory px-6 py-4 text-xs text-muted">
+          <span>Proposals are welcome from any Panso person. Triage happens weekly.</span>
+          <a href="/join" class="link-arrow text-royal">Propose an item</a>
+        </div>
+      </div>
+      <p class="mt-4 text-xs text-muted">
+        This page is a published view of the backlog. The canonical source of record lives in the
+        Committee's repository alongside the code that renders this portal.
+      </p>
+    </div>
+  </section>
+
+  <!-- CYCLE -->
+  <section class="border-y border-line bg-white py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="The cycle"
+        title="Four movements, every fortnight."
+        intro="The cadence is the accountability mechanism. It does not depend on any one leader's energy, and it cannot be skipped quietly."
+      />
+      <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2 xl:grid-cols-4">
+        {phases.map((phase) => (
+          <div class="flex flex-col bg-paper p-7">
+            <div class="flex items-baseline justify-between">
+              <span class="font-display text-3xl text-gold-deep/80">{phase.n}</span>
+              <span class="rounded-full border border-line bg-white px-2.5 py-1 text-[0.58rem] uppercase tracking-[0.14em] text-muted">{phase.cadence}</span>
+            </div>
+            <h3 class="mt-7 font-display text-xl text-ink">{phase.title}</h3>
+            <p class="mt-3 flex-1 text-[0.86rem] leading-relaxed text-muted">{phase.body}</p>
+            <ul class="mt-6 space-y-2 border-t border-line pt-4">
+              {phase.outputs.map((output) => (
+                <li class="flex items-center gap-2 text-[0.75rem] text-ink/65">
+                  <span class="text-gold">◆</span> {output}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- READY / DONE -->
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-12 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow">Definition of Ready</p>
+        <h2 class="mt-5 font-display text-3xl text-ink">Before work begins.</h2>
+        <ul class="mt-8 space-y-4">
+          {definitionOfReady.map((item, i) => (
+            <li class="flex gap-4 border-b border-line pb-4">
+              <span class="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+              <span class="text-[0.92rem] leading-relaxed text-ink/75">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Definition of Done</p>
+        <h2 class="mt-5 font-display text-3xl text-ink">Before work is claimed.</h2>
+        <ul class="mt-8 space-y-4">
+          {definitionOfDone.map((item, i) => (
+            <li class="flex gap-4 border-b border-line pb-4">
+              <span class="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+              <span class="text-[0.92rem] leading-relaxed text-ink/75">{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RITUALS -->
+  <section class="relative overflow-hidden bg-royal py-20 text-ivory lg:py-28">
+    <div class="absolute inset-0 woven opacity-40" aria-hidden="true"></div>
+    <div class="shell relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow eyebrow-invert">Article 5.2 · Rituals</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.05]">The rhythm the community can keep.</h2>
+        <p class="mt-6 text-[0.98rem] leading-relaxed text-ivory/68">
+          Demos are public by default and archived. PCDA Members attend as of right; Friends and
+          Guests by invitation. The retrospective is blameless, and every lesson gets an owner.
+        </p>
+        <a href="/constitution#article-5" class="btn-ghost-light mt-8">Read Article 5</a>
+      </div>
+      <div class="divide-y divide-white/10 border-y border-white/10">
+        {[
+          ["Weekly", "Stand-up per platform and agency", "Blockers surfaced while they are still cheap to fix."],
+          ["Monthly", "Joint sprint review", "Open to PCDA Members; Friends and Guests by invitation."],
+          ["Every cycle", "Retrospective", "What worked, what hurt, what changes next — with owners."],
+          ["Annually", "AGM, Mirror edition, Standards review", "The full constitutional and standards review."],
+        ].map(([cadence, title, body]) => (
+          <div class="grid gap-2 py-6 sm:grid-cols-[7rem_1fr] sm:gap-6">
+            <p class="text-[0.62rem] uppercase tracking-[0.18em] text-gold/70">{cadence}</p>
+            <div>
+              <h3 class="font-display text-xl text-ivory">{title}</h3>
+              <p class="mt-2 text-[0.84rem] leading-relaxed text-ivory/62">{body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-16">
+    <div class="shell">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-white p-8 sm:flex-row sm:items-center">
+        <div>
+          <p class="font-display text-2xl text-ink">Have something the community should build?</p>
+          <p class="mt-2 text-sm text-muted">Propose it. The PCC triages every proposal; nothing important should live in a private inbox.</p>
+        </div>
+        <a href="/join" class="btn-gold shrink-0">Submit a proposal</a>
+      </div>
+      <p class="mt-6 text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+        {site.committee} · Constitution {site.constitutionVersion} · {site.standardVersion}
+      </p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,199 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { site, values } from "../data/site";
+import { organs } from "../data/organs";
+import { entities } from "../data/entities";
+
+const classes = [
+  {
+    title: "Agents",
+    body: "Members of a platform or agency, executing that organ's work. Nominated and confirmed by PCDA leadership.",
+    note: "Serve · Build · Report",
+  },
+  {
+    title: "Committee Admins",
+    body: "Each platform and agency is led by a Committee Admin responsible for its people, its work, and its reporting.",
+    note: "Lead · Steward · Answer",
+  },
+  {
+    title: "Committee Coordinator",
+    body: "The convening officer of the Committee, chairing the Panso Committee Council and elected by the Admins for a fixed term.",
+    note: "Convene · Coordinate · Serve",
+  },
+  {
+    title: "Friends & Guests",
+    body: "Partners, mentors, and supporters with advisory access, and observers invited to meetings and programmes. Neither holds decision rights.",
+    note: "Advise · Witness · Support",
+  },
+];
+---
+
+<Base
+  title="The Committee"
+  description="The nature, structure, culture, and governance of The Panso Platforms Committee — a committee of platforms and agencies serving the Panso existence."
+>
+  <!-- HEADER -->
+  <section class="relative overflow-hidden bg-ink pb-20 pt-36 text-ivory lg:pb-24 lg:pt-44">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+    <div class="shell relative">
+      <p class="eyebrow eyebrow-invert">Article 2 · Nature</p>
+      <h1 class="mt-7 max-w-[18ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+        Not a single agency.<br /><em class="text-gold-bright">A Committee.</em>
+      </h1>
+      <p class="mt-8 max-w-2xl text-[1.05rem] leading-relaxed text-ivory/68">
+        TPPC is an organising body under which platforms exist and agencies deliver within those
+        platforms. It holds no independent authority over PCDA or the Panso entities. Its platforms
+        and agencies execute and advise.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <span class="rounded-full border border-white/15 px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] text-ivory/68">Constitution {site.constitutionVersion}</span>
+        <span class="rounded-full border border-white/15 px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] text-ivory/68">Zero-access privacy</span>
+        <span class="rounded-full border border-white/15 px-4 py-2 text-[0.68rem] uppercase tracking-[0.16em] text-ivory/68">Transparency of process</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGIN -->
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+      <div>
+        <p class="eyebrow">Origin · Article 1</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.06]">A mandate that flows from the community.</h2>
+      </div>
+      <div class="space-y-6 text-[1.02rem] leading-[1.85] text-ink/75">
+        <p>
+          The Committee originates from the collective resolve of the Panso people — a deliberate,
+          royal and civilized tribe united by God to love, lead, share and prosper in life with great
+          wisdom and peace among men.
+        </p>
+        <p>
+          It is established by resolution of the <strong class="text-ink">Panso Community Development Association (PCDA)</strong>,
+          on behalf of the Panso entities, and derives its mandate from the leadership and members of
+          the community. It was conceived and proposed by <strong class="text-ink">{site.proposer}</strong>,
+          through <strong class="text-ink">{site.chapter}</strong>.
+        </p>
+        <p>
+          TPPC serves the Panso existence. It shall never operate contrary to the interest of PCDA,
+          the Panso entities, or the Panso Tribe.
+        </p>
+        <blockquote class="border-l-2 border-gold pl-6 font-display text-xl italic text-royal">
+          “Service before self. Transparency in process. Dignity for every household.”
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section class="border-y border-line bg-white py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="Structure · Article 4"
+        title="People, held in clear roles."
+        intro="Two memberships are distinct and separately recorded: leadership of PCDA oversees the Committee, while Agents of the Committee serve within it. Neither becomes the other by accident."
+      />
+      <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+        {
+          classes.map((c, i) => (
+            <div class="bg-paper p-7 sm:p-9">
+              <div class="flex items-center justify-between">
+                <span class="font-display text-sm text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+                <span class="text-[0.6rem] uppercase tracking-[0.18em] text-muted">{c.note}</span>
+              </div>
+              <h3 class="mt-6 font-display text-2xl text-ink">{c.title}</h3>
+              <p class="mt-3 text-[0.92rem] leading-relaxed text-muted">{c.body}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-sm text-muted">
+        Quorum is a majority of the PCC or of the relevant platform or agency leadership. Decisions
+        are by simple majority unless stated otherwise.
+      </p>
+    </div>
+  </section>
+
+  <!-- COUNCIL -->
+  <section class="relative overflow-hidden bg-royal py-20 text-ivory lg:py-28">
+    <div class="absolute inset-0 woven opacity-40" aria-hidden="true"></div>
+    <div class="shell relative grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow eyebrow-invert">Article 3.2 · Coordination</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.05]">The Panso Committee Council.</h2>
+        <p class="mt-6 text-[1rem] leading-relaxed text-ivory/68">
+          One Delegate per active platform or agency. The PCC maintains the single public backlog,
+          allocates resources, and resolves overlaps. It is coordination, not command — each platform
+          and agency owns its work.
+        </p>
+        <a href="/lifecycle" class="btn-ghost-light mt-8">See how the Council works</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {organs.map((o) => (
+          <a href={`/platforms/${o.slug}`} class="group rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-gold/40 hover:bg-white/[0.06]">
+            <span class="font-display text-sm text-gold">{o.code}</span>
+            <p class="mt-2 text-[0.9rem] leading-snug text-ivory/80">{o.name}</p>
+            <p class="mt-2 text-[0.6rem] uppercase tracking-[0.16em] text-ivory/55">{o.kind}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CULTURE -->
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="Culture · Article 5"
+        title="The way we work is the work."
+        intro="Love, sharing, wisdom, and peace are not decoration. They are the operating constraints of the Committee, expressed in rituals and conduct."
+      />
+      <div class="mt-14 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+          {
+            values.map((v) => (
+              <div class="bg-white p-5">
+                <h3 class="font-display text-lg text-ink">{v.name}</h3>
+                <p class="mt-1 text-[0.8rem] leading-relaxed text-muted">{v.line}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="rounded-2xl border border-line bg-ivory p-7">
+          <h3 class="font-display text-xl text-ink">The rituals</h3>
+          <ul class="mt-5 space-y-4 text-sm text-ink/70">
+            <li class="flex gap-3"><span class="text-gold-deep">01</span> Weekly stand-up per platform and agency.</li>
+            <li class="flex gap-3"><span class="text-gold-deep">02</span> Monthly joint sprint review, open to PCDA Members.</li>
+            <li class="flex gap-3"><span class="text-gold-deep">03</span> Retrospective after every cycle.</li>
+            <li class="flex gap-3"><span class="text-gold-deep">04</span> Annual general report, Mirror edition, and Standards review.</li>
+          </ul>
+          <div class="mt-7 border-t border-line pt-5 text-[0.82rem] leading-relaxed text-muted">
+            <p><strong class="text-ink">Conduct.</strong> Confidentiality for sensitive community data, declared conflicts of interest, and service without discrimination by origin, domicile, gender, faith, or status.</p>
+            <p class="mt-3"><strong class="text-ink">Conflict.</strong> Peer mediation, then Committee Admin, then the PCC, with recourse to the Panso Elders, then PCDA leadership.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTITIES STRIP -->
+  <section class="border-t border-line bg-white py-16">
+    <div class="shell">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2 class="font-display text-2xl text-ink">The entities we serve</h2>
+        <a href="/constitution" class="link-arrow text-sm text-royal">Read the full Constitution</a>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {entities.map((e) => (
+          <div class="flex items-start gap-3 rounded-lg border border-line px-4 py-3">
+            <span class="font-display text-gold-deep">{e.motif}</span>
+            <div>
+              <p class="text-sm font-medium text-ink">{e.name}</p>
+              <p class="text-[0.65rem] uppercase tracking-[0.14em] text-muted">{e.role}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

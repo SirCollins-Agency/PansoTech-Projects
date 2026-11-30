@@ -1,0 +1,85 @@
+---
+import Base from "../../layouts/Base.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import OrganCard from "../../components/OrganCard.astro";
+import { organs } from "../../data/organs";
+
+const platforms = organs.filter((o) => o.kind === "Platform");
+const agencies = organs.filter((o) => o.kind === "Agency");
+---
+
+<Base
+  title="Platforms & Agencies"
+  description="The seven platforms and agencies of The Panso Platforms Committee — representation, resources, orientation, health, education, culture and communications, science and technology."
+>
+  <section class="relative overflow-hidden bg-ink pb-20 pt-36 text-ivory lg:pb-24 lg:pt-44">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+    <div class="shell relative">
+      <p class="eyebrow eyebrow-invert">Article 3 · Architecture</p>
+      <h1 class="mt-7 max-w-[19ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+        Platforms hold.<br /><em class="text-gold-bright">Agencies deliver.</em>
+      </h1>
+      <p class="mt-8 max-w-2xl text-[1.02rem] leading-relaxed text-ivory/68">
+        Each organ owns its mandate, its backlog, and its reporting. The Panso Committee Council
+        coordinates resources and resolves overlaps — it does not command the work.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="Platforms"
+        title="The holding structures."
+        intro="Platforms represent the Panso existence and steward its shared resources and systems. Agencies are chartered within or alongside them as need arises."
+      />
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {platforms.map((organ, i) => (
+          <OrganCard
+            code={organ.code}
+            name={organ.name}
+            kind={organ.kind}
+            tagline={organ.tagline}
+            href={`/platforms/${organ.slug}`}
+            index={i}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="Agencies"
+        title="The delivery arms."
+        intro="Agencies serve the everyday life of the Tribe: welcome, health, learning, culture, and the technology that carries the rest."
+      />
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {agencies.map((organ, i) => (
+          <OrganCard
+            code={organ.code}
+            name={organ.name}
+            kind={organ.kind}
+            tagline={organ.tagline}
+            href={`/platforms/${organ.slug}`}
+            index={i}
+          />
+        ))}
+      </div>
+
+      <div class="mt-14 grid gap-8 rounded-2xl border border-line bg-paper p-7 sm:p-9 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <h2 class="font-display text-2xl text-ink">How the organs answer to the community</h2>
+          <p class="mt-3 max-w-2xl text-[0.92rem] leading-relaxed text-muted">
+            Every platform and agency keeps a Committee Admin, a public backlog, and a reporting
+            rhythm. The PCC meets to coordinate. PCDA leadership approves plans, budgets, and
+            constitutional amendments.
+          </p>
+        </div>
+        <a href="/lifecycle" class="btn-ink shrink-0">See the lifecycle</a>
+      </div>
+    </div>
+  </section>
+</Base>

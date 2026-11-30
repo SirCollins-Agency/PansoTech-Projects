@@ -1,0 +1,50 @@
+---
+type Props = {
+  class?: string;
+};
+const { class: className = "" } = Astro.props;
+---
+
+<div class={`relative aspect-square w-full max-w-[30rem] ${className}`} aria-hidden="true">
+  <svg viewBox="0 0 400 400" class="h-full w-full">
+    <defs>
+      <path id="seal-top" d="M 64 200 A 136 136 0 0 1 336 200" fill="none" />
+      <path id="seal-bottom" d="M 70 200 A 130 130 0 0 0 330 200" fill="none" />
+      <radialGradient id="seal-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D8B25C" stop-opacity="0.16" />
+        <stop offset="70%" stop-color="#D8B25C" stop-opacity="0.03" />
+        <stop offset="100%" stop-color="#D8B25C" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <circle cx="200" cy="200" r="188" fill="url(#seal-glow)" />
+    <circle cx="200" cy="200" r="164" stroke="#D8B25C" stroke-opacity="0.35" fill="none" />
+    <circle cx="200" cy="200" r="152" stroke="#D8B25C" stroke-opacity="0.2" fill="none" stroke-dasharray="1 7" />
+    <circle cx="200" cy="200" r="112" stroke="#D8B25C" stroke-opacity="0.28" fill="none" />
+    <circle cx="200" cy="200" r="118" stroke="#D8B25C" stroke-opacity="0.14" fill="none" stroke-dasharray="2 10" />
+
+    <text fill="#D8B25C" font-family="Inter Variable, sans-serif" font-size="9.5" letter-spacing="4.2" font-weight="600">
+      <textPath href="#seal-top" startOffset="50%" text-anchor="middle">THE PANSO PLATFORMS COMMITTEE</textPath>
+    </text>
+    <text fill="#D8B25C" fill-opacity="0.75" font-family="Inter Variable, sans-serif" font-size="8.5" letter-spacing="3.4" font-weight="500">
+      <textPath href="#seal-bottom" startOffset="50%" text-anchor="middle">LOVE · LEAD · SHARE · PROSPER</textPath>
+    </text>
+
+    <g stroke="#D8B25C" fill="none" stroke-linejoin="round">
+      <path d="M200 96 L304 200 L200 304 L96 200 Z" stroke-opacity="0.35" />
+      <path d="M200 118 L282 200 L200 282 L118 200 Z" stroke-width="1.4" />
+      <path d="M200 118 V282 M118 200 H282" stroke-opacity="0.35" />
+      <path d="M200 152 L248 200 L200 248 L152 200 Z" stroke-width="1.1" stroke-opacity="0.8" />
+    </g>
+
+    <circle cx="200" cy="200" r="20" fill="#0B0912" stroke="#D8B25C" stroke-width="1.2" />
+    <text x="200" y="205" text-anchor="middle" fill="#F1D492" font-family="Fraunces Variable, serif" font-size="15" font-weight="600" letter-spacing="0.5">TPPC</text>
+
+    <g fill="#D8B25C">
+      <circle cx="200" cy="48" r="2.4" />
+      <circle cx="200" cy="352" r="2.4" />
+      <circle cx="48" cy="200" r="2.4" />
+      <circle cx="352" cy="200" r="2.4" />
+    </g>
+  </svg>
+</div>

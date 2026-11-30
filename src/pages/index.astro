@@ -1,0 +1,379 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Emblem from "../components/Emblem.astro";
+import SectionHead from "../components/SectionHead.astro";
+import ArticleCard from "../components/ArticleCard.astro";
+import OrganCard from "../components/OrganCard.astro";
+import { site, values } from "../data/site";
+import { entities } from "../data/entities";
+import { organs, pillars } from "../data/organs";
+import { phases, sprint } from "../data/lifecycle";
+
+const articles = (await getCollection("mirror")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+const featured = articles.find((a) => a.data.featured) ?? articles[0];
+const secondary = articles.filter((a) => a.id !== featured.id).slice(0, 2);
+---
+
+<Base>
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-ink text-ivory">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-70" aria-hidden="true"></div>
+    <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-paper/0 to-transparent" aria-hidden="true"></div>
+
+    <div class="shell-wide relative grid items-center gap-14 pb-20 pt-32 lg:grid-cols-[1.25fr_0.85fr] lg:gap-8 lg:pb-28 lg:pt-40">
+      <div class="reveal">
+        <p class="flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-gold">
+          <span class="inline-flex h-1.5 w-1.5 rounded-full bg-gold"></span>
+          The Panso Platforms Committee
+          <span class="text-ivory/50">/</span>
+          <span class="text-ivory/65">Est. {site.founded}</span>
+        </p>
+
+        <h1 class="mt-7 max-w-[16ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+          The Panso existence,<br />
+          organised to <em class="font-normal text-gold-bright">serve</em>.
+        </h1>
+
+        <p class="mt-8 max-w-xl text-[1.05rem] leading-relaxed text-ivory/65">
+          A committee of platforms and agencies — at home and in the diaspora — carrying the Panso
+          Tribe's calling to love, lead, share and prosper. One public backlog, two-week sprints, and
+          a standard any community can adopt.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a href="#existence" class="btn-gold">
+            Meet the existence
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a href="/mirror" class="btn-ghost-light">Read The Panso Mirror</a>
+        </div>
+
+        <dl class="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-7">
+          <div>
+            <dt class="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/55">Entities</dt>
+            <dd class="mt-1.5 font-display text-3xl text-gold-bright">08</dd>
+          </div>
+          <div>
+            <dt class="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/55">Platforms & agencies</dt>
+            <dd class="mt-1.5 font-display text-3xl text-gold-bright">07</dd>
+          </div>
+          <div>
+            <dt class="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/55">Sprint length</dt>
+            <dd class="mt-1.5 font-display text-3xl text-gold-bright">14<span class="ml-1 text-base">days</span></dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div class="absolute -inset-6 rounded-full bg-gold/5 blur-3xl" aria-hidden="true"></div>
+        <Emblem class="mx-auto" />
+        <div class="mt-2 flex items-center justify-center gap-3 text-[0.6rem] uppercase tracking-[0.24em] text-ivory/55">
+          <span class="h-px w-8 bg-gold/40"></span>
+          Constitution {site.constitutionVersion}
+          <span class="h-px w-8 bg-gold/40"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES MARQUEE -->
+  <section class="overflow-hidden border-y border-line bg-ivory py-5" aria-label="The values of the Tribe">
+    <div class="flex w-max animate-marquee">
+      {
+        [...values, ...values].map((v) => (
+          <span class="flex shrink-0 items-center gap-6 px-6 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-royal/70">
+            {v.name}
+            <span class="text-gold">◆</span>
+          </span>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- STATEMENT -->
+  <section class="relative bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-24">
+      <div>
+        <p class="eyebrow">Who we are</p>
+        <p class="mt-7 font-display text-[clamp(1.7rem,3.1vw,2.6rem)] font-light leading-[1.24] tracking-[-0.015em] text-ink">
+          The Panso Tribe is a deliberate, royal and civilized people — united by God to
+          <em class="text-royal"> love, lead, share and prosper</em> in life with great wisdom and
+          peace among men.
+        </p>
+        <p class="mt-7 max-w-xl text-[1.02rem] leading-relaxed text-muted">
+          The Committee exists to serve that existence, never to stand above it. It holds no
+          independent authority over PCDA or the Panso entities. Its platforms and agencies execute,
+          advise, and answer to the community.
+        </p>
+        <a href="/about" class="link-arrow mt-8 text-royal">Read the Committee's nature and structure</a>
+      </div>
+
+      <div class="grid content-start gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        {
+          pillars.map((p) => (
+            <div class="bg-white p-6">
+              <span class="font-display text-sm text-gold-deep">{p.n}</span>
+              <h3 class="mt-3 font-display text-xl text-ink">{p.title}</h3>
+              <p class="mt-2 text-[0.82rem] leading-relaxed text-muted">{p.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTITIES -->
+  <section id="existence" class="scroll-mt-24 border-t border-line bg-white py-20 lg:py-28">
+    <div class="shell">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHead
+          eyebrow="The Panso existence"
+          title="Eight entities. One living whole."
+          intro="The Panso existence is expressed through entities that hold memory, kinship, counsel, belonging and development. The Representation Platform gives them a public home."
+        />
+        <a href="/platforms/representation" class="btn-ghost shrink-0">Explore the PRP</a>
+      </div>
+
+      <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {
+          entities.map((entity, i) => (
+            <article class="group relative bg-paper p-6 transition-colors duration-300 hover:bg-ivory">
+              <div class="flex items-start justify-between">
+                <span class="font-display text-2xl text-gold-deep/80">{entity.motif}</span>
+                <span class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 class="mt-8 font-display text-[1.18rem] leading-tight text-ink">{entity.name}</h3>
+              <p class="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">
+                {entity.role}
+              </p>
+              <p class="mt-3 text-[0.8rem] leading-relaxed text-muted">{entity.description}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-6 text-xs text-muted">
+        PCDA is the mandate-holder. TPPC is established by resolution of PCDA, on behalf of the Panso
+        entities. <a href="/constitution" class="underline decoration-gold/50">Read the Constitution</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- PLATFORMS & AGENCIES -->
+  <section class="relative overflow-hidden bg-ink py-20 text-ivory lg:py-28">
+    <div class="pointer-events-none absolute inset-0 woven opacity-50" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-royal-400/10 blur-3xl" aria-hidden="true"></div>
+
+    <div class="shell relative">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHead
+          invert
+          eyebrow="Architecture"
+          title="Platforms hold the work. Agencies deliver it."
+          intro="Seven organs, one coordinating Council. Each owns its mandate, keeps its own backlog, and reports in public. The PCC coordinates — it does not command."
+        />
+        <a href="/platforms" class="btn-ghost-light shrink-0">All platforms & agencies</a>
+      </div>
+
+      <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          organs.map((organ, i) => (
+            <a
+              href={`/platforms/${organ.slug}`}
+              class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:bg-white/[0.06]"
+            >
+              <div class="flex items-center justify-between">
+                <span class="font-display text-lg text-gold">{organ.code}</span>
+                <span class="text-[0.55rem] uppercase tracking-[0.2em] text-ivory/55">{organ.kind}</span>
+              </div>
+              <div class="mt-14">
+                <h3 class="font-display text-[1.05rem] leading-snug text-ivory">{organ.name}</h3>
+                <p class="mt-2 text-[0.78rem] leading-relaxed text-ivory/58">{organ.tagline}</p>
+              </div>
+              <span class="mt-5 text-[0.65rem] uppercase tracking-[0.2em] text-ivory/55 transition group-hover:text-gold">
+                Open →
+              </span>
+            </a>
+          ))
+        }
+        <a
+          href="/join"
+          class="flex flex-col justify-between rounded-2xl border border-gold/30 bg-gold/[0.08] p-5 transition duration-300 hover:border-gold/60 hover:bg-gold/[0.12]"
+        >
+          <span class="font-display text-lg text-gold">You</span>
+          <div class="mt-14">
+            <h3 class="font-display text-[1.05rem] leading-snug text-gold-bright">Serve on a platform or agency.</h3>
+            <p class="mt-2 text-[0.78rem] leading-relaxed text-ivory/62">
+              Agents are nominated and confirmed by PCDA leadership. Friends and Guests are welcome by invitation.
+            </p>
+          </div>
+          <span class="mt-5 text-[0.65rem] uppercase tracking-[0.2em] text-gold">Take part →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIRROR -->
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell">
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <SectionHead
+          eyebrow="The Panso Mirror"
+          title="The Panso existence, held to the light."
+          intro="A digital and physical magazine of the Panso people — honest about the ordinary, transparent about the consequential, generous about what we hope to build."
+        />
+        <a href="/mirror" class="btn-ghost shrink-0">All editions</a>
+      </div>
+
+      <div class="mt-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+        <ArticleCard
+          slug={featured.id}
+          title={featured.data.title}
+          dek={featured.data.dek}
+          category={featured.data.category}
+          date={featured.data.date}
+          readingTime={featured.data.readingTime}
+          cover={featured.data.cover}
+          size="large"
+        />
+        <div class="flex flex-col gap-8 lg:border-l lg:border-line lg:pl-10">
+          {
+            secondary.map((article) => (
+              <ArticleCard
+                slug={article.id}
+                title={article.data.title}
+                dek={article.data.dek}
+                category={article.data.category}
+                date={article.data.date}
+                readingTime={article.data.readingTime}
+                cover={article.data.cover}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDLC -->
+  <section class="border-y border-line bg-ivory py-20 lg:py-28">
+    <div class="shell">
+      <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div>
+          <SectionHead
+            eyebrow="The community SDLC"
+            title="Public work. Short loops. Real evidence."
+            intro="Every platform and agency runs the same cycle. It is how the Committee keeps a promise: that the community can see the work, attend the demo, and hold the outcome to account."
+          />
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="/lifecycle" class="btn-ink">See the public backlog</a>
+            <span class="text-xs text-muted">
+              Now: <strong class="font-semibold text-royal">{sprint.current}</strong>
+            </span>
+          </div>
+        </div>
+
+        <ol class="relative space-y-px overflow-hidden rounded-2xl border border-line bg-line">
+          {
+            phases.map((phase) => (
+              <li class="group grid grid-cols-[auto_1fr] gap-5 bg-white p-6 transition-colors hover:bg-paper sm:p-7">
+                <span class="font-display text-2xl text-gold-deep">{phase.n}</span>
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h3 class="font-display text-xl text-ink">{phase.title}</h3>
+                    <span class="text-[0.6rem] uppercase tracking-[0.18em] text-muted">{phase.cadence}</span>
+                  </div>
+                  <p class="mt-2 text-[0.86rem] leading-relaxed text-muted">{phase.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARD -->
+  <section class="relative overflow-hidden bg-royal py-20 text-ivory lg:py-28">
+    <div class="pointer-events-none absolute inset-0 woven opacity-40" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full border border-gold/10" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-10 -top-10 h-[22rem] w-[22rem] rounded-full border border-gold/10" aria-hidden="true"></div>
+
+    <div class="shell relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <p class="eyebrow eyebrow-invert">Pioneer clause · Article 2.4</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.05]">
+          An open standard for<br />
+          <em class="text-gold-bright">community life</em>.
+        </h2>
+        <p class="mt-6 max-w-xl text-[1rem] leading-relaxed text-ivory/68">
+          TPPC adopts and advances the Standard for Community Life and Community Agencies — a
+          replicable framework for how community platforms and agencies are constituted, governed,
+          and measured. Any community may adopt it freely, with attribution.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-4">
+          <a href="/standards" class="btn-gold">Read SCLA v0.0.1</a>
+          <a href="/constitution" class="btn-ghost-light">Read the Constitution</a>
+        </div>
+      </div>
+
+      <div class="relative rounded-2xl border border-gold/20 bg-ink/30 p-8 backdrop-blur-sm sm:p-10">
+        <span class="absolute -top-4 left-8 rounded-full border border-gold/30 bg-royal px-3 py-1 text-[0.6rem] uppercase tracking-[0.2em] text-gold">
+          The Standard
+        </span>
+        <p class="font-display text-2xl font-light leading-snug text-ivory/90">
+          “A community is never more itself than when it receives a stranger — and never more
+          trustworthy than when it can show its work.”
+        </p>
+        <div class="mt-8 grid gap-4 border-t border-white/10 pt-6 text-sm sm:grid-cols-2">
+          <div>
+            <p class="text-[0.6rem] uppercase tracking-[0.18em] text-gold/60">Commitment 01</p>
+            <p class="mt-1 text-ivory/70">A named mandate</p>
+          </div>
+          <div>
+            <p class="text-[0.6rem] uppercase tracking-[0.18em] text-gold/60">Commitment 02</p>
+            <p class="mt-1 text-ivory/70">A single public backlog</p>
+          </div>
+          <div>
+            <p class="text-[0.6rem] uppercase tracking-[0.18em] text-gold/60">Commitment 03</p>
+            <p class="mt-1 text-ivory/70">A predictable cycle</p>
+          </div>
+          <div>
+            <p class="text-[0.6rem] uppercase tracking-[0.18em] text-gold/60">Commitment 04</p>
+            <p class="mt-1 text-ivory/70">A published quality bar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell">
+      <div class="relative overflow-hidden rounded-3xl border border-line bg-white px-6 py-14 text-center sm:px-12 lg:py-20">
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-gold to-transparent"></div>
+        <p class="eyebrow justify-center">An invitation</p>
+        <h2 class="mx-auto mt-6 max-w-2xl font-display text-title font-light leading-[1.05]">
+          Belonging is a practice.<br /><em class="text-royal">Begin it here.</em>
+        </h2>
+        <p class="mx-auto mt-6 max-w-xl text-[0.98rem] leading-relaxed text-muted">
+          Bring your trade, your memory, your time, or your question. There is a platform or agency
+          with a place for it — and a public backlog waiting for an owner.
+        </p>
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
+          <a href="/join" class="btn-gold">Take part in the Committee</a>
+          <a href="/mirror" class="btn-ghost">Read the first edition</a>
+        </div>
+        <p class="mt-8 text-[0.68rem] uppercase tracking-[0.2em] text-muted">
+          Love · Lead · Share · Prosper
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>

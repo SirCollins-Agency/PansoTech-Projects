@@ -1,0 +1,139 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+
+const toc = [
+  { id: "article-1", label: "Article 1 — Origin & the Panso existence" },
+  { id: "article-2", label: "Article 2 — Nature" },
+  { id: "article-3", label: "Article 3 — Architecture" },
+  { id: "article-4", label: "Article 4 — Structure" },
+  { id: "article-5", label: "Article 5 — Culture" },
+  { id: "article-6", label: "Article 6 — Review & amendment" },
+];
+---
+
+<Base
+  title="Constitution"
+  description={`The Constitution of The Panso Platforms Committee (TPPC) ${site.constitutionVersion} — origin, nature, architecture, structure, culture, review and amendment.`}
+>
+  <section class="relative overflow-hidden bg-ink pb-16 pt-36 text-ivory lg:pt-44">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-50" aria-hidden="true"></div>
+    <div class="shell relative">
+      <p class="eyebrow eyebrow-invert">The governing text · {site.constitutionVersion}</p>
+      <h1 class="mt-6 max-w-[20ch] font-display text-title font-light leading-[1.03]">
+        Constitution of The Panso Platforms Committee.
+      </h1>
+      <p class="mt-7 max-w-2xl text-[1rem] leading-relaxed text-ivory/65">
+        Deliberately provisional and reviewable by the Leaders and Members of the community. Ratified
+        in principle by the founding Agents — on behalf of the Panso Tribe.
+      </p>
+      <p class="mt-8 text-[0.66rem] uppercase tracking-[0.22em] text-gold/70">
+        Conceived and proposed by {site.proposer} through {site.chapter}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-paper py-16 lg:py-24">
+    <div class="shell grid gap-12 lg:grid-cols-[15rem_1fr] lg:gap-20">
+      <aside class="lg:sticky lg:top-28 lg:self-start">
+        <p class="text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-muted">Contents</p>
+        <nav class="mt-4 border-l border-line" aria-label="Constitution sections">
+          {toc.map((item) => (
+            <a href={`#${item.id}`} class="block border-l-2 border-transparent py-2 pl-4 text-[0.8rem] leading-snug text-muted transition hover:border-gold hover:text-ink">
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="mt-8 rounded-xl border border-line bg-white p-4 text-xs leading-relaxed text-muted">
+          <p class="font-semibold uppercase tracking-[0.16em] text-ink/70">Status</p>
+          <p class="mt-2">Version 0.0.4 — provisional. Amendments are published for at least 14 days before adoption.</p>
+        </div>
+      </aside>
+
+      <article class="prose-panso max-w-[46rem]">
+        <p class="text-[0.7rem] uppercase tracking-[0.22em] text-gold-deep">Preamble</p>
+        <p class="mt-4 font-display text-2xl font-light leading-snug text-ink">
+          The Committee of Platforms and Agencies powering the Panso existence — at home and in the
+          diaspora — and pioneering standard community life and standard community agencies.
+        </p>
+
+        <h2 id="article-1">Article 1 — Origin & the Panso existence</h2>
+        <p><strong>1.1</strong> TPPC originates from the collective resolve of the Panso people — <strong>The Panso Tribe</strong>: a deliberate, royal and civilized tribe united by God to love, lead, share and prosper in life with great wisdom and peace among men.</p>
+        <p><strong>1.2</strong> The Panso existence spans home and diaspora, expressed through <strong>Panso entities</strong>: The Panso Generations, The Panso Circle, The Panso Mirror, The Panso Elders, The Panso Moderators, The Panso Households, The Panso Families, and the Panso Community Development Association (PCDA).</p>
+        <p><strong>1.3</strong> TPPC is established by resolution of PCDA, on behalf of the Panso entities, and derives its mandate from the leadership and members of the community. This Proposal is conceived and proposed by <strong>Fai Collins through PCDA Taraba State Chapter</strong>.</p>
+        <p><strong>1.4</strong> TPPC serves the Panso existence; it shall never operate contrary to the interest of PCDA, the Panso entities, or the Panso Tribe.</p>
+
+        <h2 id="article-2">Article 2 — Nature</h2>
+        <p><strong>2.1</strong> TPPC is <strong>not a single agency but a Committee</strong>: an organizing body under which <strong>Platforms</strong> exist, and under which <strong>Agencies</strong> deliver within those Platforms. Agencies can exist under platforms.</p>
+        <p><strong>2.2</strong> TPPC holds no independent authority over PCDA or the Panso entities; its Platforms and Agencies execute and advise.</p>
+        <p><strong>2.3</strong> TPPC operates on zero-access privacy principles for community data, transparency of process, and stewardship of shared resources.</p>
+        <p><strong>2.4 Pioneer clause.</strong> TPPC adopts and advances the <em>Standard for Community Life and Community Agencies (SCLA v0.0.1)</em> — an open, replicable framework defining how community platforms and agencies are constituted, governed, and measured — and serves as the reference implementation of that Standard. Any community may freely adopt the Standard with attribution.</p>
+
+        <h2 id="article-3">Article 3 — Architecture: platforms & agencies</h2>
+        <h3>3.1 Platforms of the Committee</h3>
+        <p><strong>A. Panso Representation Platform (PRP)</strong> — representing the Panso existence and Panso entities:</p>
+        <ul>
+          <li>The Panso Generations</li>
+          <li>The Panso Circle</li>
+          <li>The Panso Mirror — the Panso existence mirror, presented and structured as a digital and physical Magazine of the Panso people</li>
+          <li>The Panso Elders</li>
+          <li>The Panso Moderators</li>
+          <li>The Panso Households</li>
+          <li>The Panso Families</li>
+          <li>The Panso Community Development Association (PCDA)</li>
+        </ul>
+        <p><strong>B. Panso Resource Management Platform (PRMP)</strong> — stewardship of finance, assets, lands, records, and shared resources; hosts agencies chartered as need arises.</p>
+        <p><strong>C. Panso Orientation Agency</strong> — welcome, recognition, induction, rites of belonging, cultural orientation or reorientation, and civic orientation for new and returning Panso people.</p>
+        <p><strong>D. Panso Health Care Agency</strong> — community health programmes, referrals, wellness, and health partnerships.</p>
+        <p><strong>E. Panso Education & Scholarship Agency</strong> — learning, schooling support, scholarships, and skills development.</p>
+        <p><strong>F. Panso Culture & Communications Agency</strong> — heritage, language, storytelling, events, and public engagement.</p>
+        <p><strong>G. Panso Science & Technology Platform (PSTP)</strong> — coordinating:</p>
+        <ul>
+          <li><em>Panso Labs</em> — experimental and makerspace units</li>
+          <li><em>Panso Science and Tech Agency (PSTA)</em> — technology foundations, systems, security, and standards delivery</li>
+        </ul>
+        <h3>3.2 Panso Committee Council (PCC)</h3>
+        <p>One Delegate per active Platform or Agency; maintains the single public backlog, allocates resources, and resolves overlaps. The PCC is coordination, not command — each Platform and Agency owns its work.</p>
+        <p><strong>3.3</strong> All Platforms and Agencies track work in one public backlog and run the community SDLC: public backlog → 2-week sprints → community demo → retrospective.</p>
+
+        <h2 id="article-4">Article 4 — Structure</h2>
+        <p><strong>4.1 Persons within TPPC:</strong></p>
+        <ul>
+          <li><em>Agents</em> (Members of an Agency or Platform) — volunteers or staff executing that organ's work, nominated and confirmed by PCDA leadership.</li>
+          <li><em>Committee Admins</em> — each Agency/Platform is led by a Committee Admin responsible for its people, work, and reporting.</li>
+          <li><em>Committee Coordinator</em> — the convening officer of the Committee, chairing the Panso Committee Council, elected by the Committee Admins for a fixed term.</li>
+        </ul>
+        <p><strong>4.2 Distinguished classes:</strong></p>
+        <ul>
+          <li><em>Friends of the Committee</em> — partners, mentors, and supporters granted advisory access by a Committee Admin or the PCC; no voting rights.</li>
+          <li><em>Guests of the Committee</em> — observers invited to meetings or programmes; participation by invitation only, no decision rights.</li>
+        </ul>
+        <p><strong>4.3</strong> Leaders and Members of PCDA oversee TPPC (approval of plans, budgets, and constitutional amendments) but do not thereby become Agents; Agents of TPPC do not thereby become Leaders of PCDA. The two memberships are distinct and separately recorded.</p>
+        <p><strong>4.4</strong> Quorum: majority of the PCC or of the relevant Agency/Platform leadership; decisions by simple majority unless stated otherwise.</p>
+
+        <h2 id="article-5">Article 5 — Culture</h2>
+        <p><strong>5.1 Values.</strong> Love, sharing, wisdom, and peace as the Tribe's calling; service before self; transparency; Ubuntu (“I am because we are”); accountability to the Panso entities; dignity of every Household, Family, Generation, Elder, Moderator, and diaspora member; craftsmanship — building to Standard, not to habit.</p>
+        <p><strong>5.2 Rituals.</strong> Weekly stand-up per Agency/Platform; monthly joint sprint review open to PCDA Members (Friends/Guests by invitation); retrospective after every cycle; an annual general report, <em>Panso Mirror</em> annual edition, and Standards review.</p>
+        <p><strong>5.3 Conduct.</strong> Agents pledge confidentiality for sensitive community data, declare conflicts of interest, and serve without discrimination by origin, domicile, gender, faith, or status.</p>
+        <p><strong>5.4 Conflict resolution.</strong> Peer mediation first, then Committee Admin, then Panso Committee Council, with recourse to The Panso Elders for wisdom counsel, then referral to PCDA leadership. No matter leaves the community unless the parties consent.</p>
+
+        <h2 id="article-6">Article 6 — Review & amendment</h2>
+        <p><strong>6.1</strong> This Constitution is v0.0.4 — deliberately provisional and <strong>reviewable by the Leaders and Members of the community</strong>.</p>
+        <p><strong>6.2</strong> Any PCDA Member may propose amendments in writing to the Panso Committee Council; proposals are published for at least 14 days, discussed at the sprint review, and adopted by majority vote of PCDA leadership with PCC consent.</p>
+        <p><strong>6.3</strong> Amendments to the SCLA itself follow an open proposal-and-publication process so other communities can track its evolution.</p>
+        <p><strong>6.4</strong> A full constitutional review occurs annually at the AGM.</p>
+
+        <div class="mt-16 rounded-2xl border border-line bg-ivory p-7 not-prose">
+          <p class="font-display text-xl leading-snug text-ink">
+            “Ratified in principle by the founding Agents of The Panso Platforms Committee, on behalf
+            of the Panso Tribe — united by God to love, share, and reign with wisdom and peace.”
+          </p>
+          <p class="mt-5 text-[0.7rem] uppercase tracking-[0.2em] text-gold-deep">
+            {site.proposer} · {site.chapter}
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>

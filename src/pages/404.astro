@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Page not found" description="The page you asked for is not in this edition of the portal." noindex>
+  <section class="relative flex min-h-[85svh] items-center overflow-hidden bg-ink py-32 text-ivory">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-50" aria-hidden="true"></div>
+    <div class="shell relative text-center">
+      <p class="font-display text-[0.7rem] uppercase tracking-[0.4em] text-gold/70">Panso Portal · 404</p>
+      <p class="mt-8 font-display text-[clamp(6rem,20vw,14rem)] font-light leading-[0.8] text-gold/20">404</p>
+      <h1 class="mt-6 font-display text-title font-light leading-[1.05]">This page is not in the edition.</h1>
+      <p class="mx-auto mt-6 max-w-md text-[0.98rem] leading-relaxed text-ivory/65">
+        The path may have changed, or the page may not have been published yet. The public record is
+        still open.
+      </p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a href="/" class="btn-gold">Return to the portal</a>
+        <a href="/mirror" class="btn-ghost-light">Read the Mirror</a>
+      </div>
+    </div>
+  </section>
+</Base>

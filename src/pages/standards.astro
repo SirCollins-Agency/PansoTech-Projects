@@ -1,0 +1,189 @@
+---
+import Base from "../layouts/Base.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { site } from "../data/site";
+
+const commitments = [
+  {
+    n: "01",
+    title: "A named mandate",
+    body: "Every platform and agency can point to the resolution that created it and the community body that holds it accountable. Authority is delegated, never assumed.",
+  },
+  {
+    n: "02",
+    title: "A single public backlog",
+    body: "Work is visible in one place: proposals, owners, sprint commitments, and outcomes. Transparency is the default; privacy is a documented, deliberate exception.",
+  },
+  {
+    n: "03",
+    title: "A predictable cycle",
+    body: "Public backlog, fixed two-week sprints, a community demo, and a retrospective. The rhythm — not any one leader — carries accountability.",
+  },
+  {
+    n: "04",
+    title: "A published quality bar",
+    body: "Done is defined before work begins and includes accessibility, documentation, privacy, and maintainability — not only delivery.",
+  },
+];
+
+const adoption = [
+  { step: "Read", body: "Read SCLA v0.0.1 and identify the community body that will hold the mandate." },
+  { step: "Charter", body: "Charter at least one platform and one agency using the SCLA templates." },
+  { step: "Run", body: "Publish a backlog and complete one full two-week cycle, including a community demo." },
+  { step: "Review", body: "Record what broke, amend the charter, and publish the amendment with its rationale." },
+];
+---
+
+<Base
+  title="SCLA — Standard for Community Life & Community Agencies"
+  description="SCLA v0.0.1: an open, replicable standard for how community platforms and agencies are constituted, governed, and measured. Adopted and advanced by The Panso Platforms Committee."
+>
+  <section class="relative overflow-hidden bg-royal pb-20 pt-36 text-ivory lg:pb-24 lg:pt-44">
+    <div class="absolute inset-0 bg-ink/30" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-28 top-10 h-[30rem] w-[30rem] rounded-full border border-gold/10" aria-hidden="true"></div>
+    <div class="shell relative">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="eyebrow eyebrow-invert">Pioneer clause · Article 2.4</p>
+        <p class="text-[0.62rem] uppercase tracking-[0.22em] text-gold/70">Open standard · v0.0.1</p>
+      </div>
+      <h1 class="mt-7 max-w-[20ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+        A standard for<br /><em class="text-gold-bright">community life.</em>
+      </h1>
+      <p class="mt-8 max-w-2xl text-[1.04rem] leading-relaxed text-ivory/68">
+        The Standard for Community Life and Community Agencies defines how community platforms and
+        agencies are constituted, governed, and measured. Any community may adopt it freely, with
+        attribution. TPPC serves as its reference implementation.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="#commitments" class="btn-gold">The four commitments</a>
+        <a href="#adopt" class="btn-ghost-light">How to adopt</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <div>
+        <p class="eyebrow">Why it exists</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.06]">Goodwill is not a governance model.</h2>
+      </div>
+      <div class="space-y-6 text-[1.02rem] leading-[1.85] text-ink/75">
+        <p>
+          Most communities do not fail for lack of goodwill. They fail for lack of form. Capable
+          people agree in principle, and eighteen months later no one can say who decided what, which
+          money was spent, or why the youth wing stopped meeting.
+        </p>
+        <p>
+          SCLA is deliberately small. It describes the minimum structure a community needs to act
+          with consistency, and the minimum evidence it needs to prove that it did. It is not a
+          constitution for a particular tribe; it is a standard <em>about</em> constitutions.
+        </p>
+        <p>
+          It does not prescribe legal registration, financial instruments, faith, language, or
+          inheritance. Those belong to each community's own constitution. What SCLA prescribes is a
+          habit: write it down, publish it, review it, and improve it on a schedule.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="commitments" class="scroll-mt-24 border-y border-line bg-white py-20 lg:py-28">
+    <div class="shell">
+      <SectionHead
+        eyebrow="The core"
+        title="Four commitments."
+        intro="A community may adopt SCLA by meeting these four commitments and publishing the evidence. There is no certification body and no fee."
+      />
+      <div class="mt-14 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+        {commitments.map((c) => (
+          <div class="bg-paper p-7 sm:p-9">
+            <span class="font-display text-3xl text-gold-deep/80">{c.n}</span>
+            <h3 class="mt-6 font-display text-2xl text-ink">{c.title}</h3>
+            <p class="mt-3 text-[0.92rem] leading-relaxed text-muted">{c.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="adopt" class="scroll-mt-24 bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <div>
+        <p class="eyebrow">Adoption</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.06]">Four steps. One cycle.</h2>
+        <p class="mt-6 max-w-md text-[0.98rem] leading-relaxed text-muted">
+          Adoption is intentionally unglamorous. If a community can complete one full cycle and
+          publish the evidence, it has started.
+        </p>
+        <div class="mt-9 rounded-2xl border border-gold/30 bg-gold/[0.07] p-6">
+          <p class="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold-deep">Attribution</p>
+          <p class="mt-3 text-[0.86rem] leading-relaxed text-ink/75">
+            “Adopts the Standard for Community Life and Community Agencies (SCLA v0.0.1), originated
+            by The Panso Platforms Committee.”
+          </p>
+        </div>
+      </div>
+      <ol class="space-y-px overflow-hidden rounded-2xl border border-line bg-line">
+        {adoption.map((a, i) => (
+          <li class="grid grid-cols-[auto_1fr] gap-5 bg-white p-6 sm:p-7">
+            <span class="font-display text-2xl text-gold-deep">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <h3 class="font-display text-xl text-ink">{a.step}</h3>
+              <p class="mt-2 text-[0.88rem] leading-relaxed text-muted">{a.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-ink py-20 text-ivory lg:py-28">
+    <div class="absolute inset-0 woven opacity-50" aria-hidden="true"></div>
+    <div class="shell relative grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+      <div>
+        <p class="eyebrow eyebrow-invert">Governance of the Standard</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.05]">Open to adoption. Accountable in evolution.</h2>
+        <p class="mt-6 max-w-xl text-[0.98rem] leading-relaxed text-ivory/68">
+          Amendments to SCLA follow an open proposal-and-publication process so other communities can
+          track its evolution. Version 0.0.1 is deliberately provisional: it is an invitation to
+          practise, critique, and improve.
+        </p>
+      </div>
+      <dl class="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2">
+        <div class="bg-ink/70 p-6">
+          <dt class="text-[0.58rem] uppercase tracking-[0.18em] text-ivory/55">Current version</dt>
+          <dd class="mt-2 font-display text-2xl text-gold-bright">v0.0.1</dd>
+        </div>
+        <div class="bg-ink/70 p-6">
+          <dt class="text-[0.58rem] uppercase tracking-[0.18em] text-ivory/55">Status</dt>
+          <dd class="mt-2 font-display text-2xl text-gold-bright">Provisional</dd>
+        </div>
+        <div class="bg-ink/70 p-6">
+          <dt class="text-[0.58rem] uppercase tracking-[0.18em] text-ivory/55">Reference implementation</dt>
+          <dd class="mt-2 text-sm text-ivory/75">The Panso Platforms Committee</dd>
+        </div>
+        <div class="bg-ink/70 p-6">
+          <dt class="text-[0.58rem] uppercase tracking-[0.18em] text-ivory/55">Cost to adopt</dt>
+          <dd class="mt-2 text-sm text-ivory/75">Free, with attribution</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="bg-paper py-16">
+    <div class="shell">
+      <div class="flex flex-col items-start justify-between gap-6 rounded-2xl border border-line bg-white p-8 sm:flex-row sm:items-center">
+        <div>
+          <p class="font-display text-2xl text-ink">Adopting SCLA in your community?</p>
+          <p class="mt-2 max-w-xl text-sm text-muted">
+            Write to the Committee. We will share the templates, the public backlog schema, and the
+            lessons from our first cycle — including the parts that did not work.
+          </p>
+        </div>
+        <a href="mailto:hello@pansoportal.cculture.net?subject=Adopting%20SCLA" class="btn-gold shrink-0">Write to the Committee</a>
+      </div>
+      <p class="mt-6 text-xs text-muted">Constitution {site.constitutionVersion} · Standards review annually at the AGM.</p>
+    </div>
+  </section>
+</Base>

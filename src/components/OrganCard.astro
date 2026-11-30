@@ -1,0 +1,36 @@
+---
+type Props = {
+  code: string;
+  name: string;
+  kind: string;
+  tagline: string;
+  href: string;
+  index?: number;
+};
+const { code, name, kind, tagline, href, index } = Astro.props;
+---
+
+<a
+  href={href}
+  class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-gold/60 hover:shadow-[var(--shadow-lift)]"
+>
+  <div class="flex items-start justify-between">
+    <span class="font-display text-[2.6rem] leading-none text-royal/15 transition group-hover:text-gold/40">{code}</span>
+    <span class="rounded-full border border-line px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted">
+      {kind}
+    </span>
+  </div>
+  <div class="mt-10">
+    <h3 class="font-display text-[1.35rem] leading-tight text-ink">{name}</h3>
+    <p class="mt-2 text-sm leading-relaxed text-muted">{tagline}</p>
+  </div>
+  <div class="mt-6 flex items-center justify-between border-t border-line pt-4 text-[0.7rem] uppercase tracking-[0.16em] text-muted">
+    <span>Explore</span>
+    <span class="text-gold-deep transition group-hover:translate-x-1">→</span>
+  </div>
+  {index !== undefined && (
+    <span class="pointer-events-none absolute -bottom-6 right-3 font-display text-[6rem] leading-none text-ink/[0.03]">
+      {String(index + 1).padStart(2, "0")}
+    </span>
+  )}
+</a>

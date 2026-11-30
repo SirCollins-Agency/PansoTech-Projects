@@ -1,0 +1,41 @@
+# The Panso Portal
+
+> The digital home of the Panso existence — at home and in the diaspora. The portal of The Panso Platforms Committee (TPPC), a committee of platforms and agencies serving the Panso Tribe and pioneering the Standard for Community Life and Community Agencies (SCLA).
+
+Canonical URL: https://pansoportal.cculture.net
+
+## Core facts
+
+- Organisation: The Panso Platforms Committee (TPPC), established by resolution of the Panso Community Development Association (PCDA).
+- Proposer: Fai Collins, through PCDA Taraba State Chapter.
+- Constitution version: v0.0.4 (provisional and reviewable).
+- Standard: SCLA v0.0.1 — open, replicable, free to adopt with attribution.
+- Operating cycle: public backlog → two-week sprints → community demo → retrospective.
+- Privacy posture: zero-access principles for community data; the public portal holds public information only.
+
+## Platforms and agencies
+
+- Panso Representation Platform (PRP) — represents the eight Panso entities and publishes The Panso Mirror: /platforms/representation
+- Panso Resource Management Platform (PRMP) — stewards finance, assets, lands, records, and shared resources: /platforms/resources
+- Panso Orientation Agency (POA) — welcome, induction, rites of belonging, cultural and civic orientation: /platforms/orientation
+- Panso Health Care Agency (PHA) — community health programmes, referrals, wellness, partnerships: /platforms/health
+- Panso Education & Scholarship Agency (PESA) — learning, schooling support, scholarships, skills: /platforms/education
+- Panso Culture & Communications Agency (PCCA) — heritage, language, storytelling, events, public engagement: /platforms/culture
+- Panso Science & Technology Platform (PSTP) — coordinates Panso Labs and PSTA: /platforms/science-technology
+
+## Key pages
+
+- About the Committee: /about
+- Full Constitution v0.0.4: /constitution
+- The Panso Mirror (magazine): /mirror
+- Community lifecycle and public backlog: /lifecycle
+- SCLA v0.0.1: /standards
+- Take part: /join
+
+## Editorial
+
+The Panso Mirror publishes the ordinary, the consequential, and the aspirational. RSS: /rss.xml. Sitemap: /sitemap.xml.
+
+## Contact
+
+hello@pansoportal.cculture.net — GitHub: https://github.com/SirCollins-Agency/PansoTech-Projects

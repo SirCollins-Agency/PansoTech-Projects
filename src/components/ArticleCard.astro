@@ -1,0 +1,41 @@
+---
+import CoverArt from "./CoverArt.astro";
+
+type Props = {
+  slug: string;
+  title: string;
+  dek: string;
+  category: string;
+  date: Date;
+  readingTime: number;
+  cover: "royal" | "gold" | "sage" | "clay" | "night";
+  size?: "default" | "large";
+};
+
+const { slug, title, dek, category, date, readingTime, cover, size = "default" } = Astro.props;
+const formatted = date.toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<article class="group">
+  <a href={`/mirror/${slug}`} class="block">
+    <CoverArt cover={cover} label={category} aspect={size === "large" ? "wide" : "wide"} class="transition duration-500 group-hover:border-gold/30" />
+  </a>
+  <div class="mt-5 flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted">
+    <span class="text-gold-deep">{category}</span>
+    <span class="h-px w-4 bg-line"></span>
+    <span>{formatted}</span>
+    <span class="text-line">/</span>
+    <span>{readingTime} min</span>
+  </div>
+  <h3 class:list={["mt-3 font-display leading-[1.12] text-ink", size === "large" ? "text-3xl sm:text-4xl" : "text-2xl"]}>
+    <a href={`/mirror/${slug}`} class="decoration-gold/40 decoration-1 underline-offset-4 transition group-hover:underline">
+      {title}
+    </a>
+  </h3>
+  <p class:list={["mt-3 leading-relaxed text-muted", size === "large" ? "text-base" : "text-sm"]}>{dek}</p>
+</article>

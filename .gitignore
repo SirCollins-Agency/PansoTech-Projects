@@ -1,0 +1,19 @@
+# build
+dist/
+.astro/
+node_modules/
+.wrangler/
+
+# env & secrets — never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# editor / OS
+.DS_Store
+Thumbs.db
+*.log
+
+.dev.vars*
+!.dev.vars.example

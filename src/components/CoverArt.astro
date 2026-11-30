@@ -1,0 +1,64 @@
+---
+type Props = {
+  cover?: "royal" | "gold" | "sage" | "clay" | "night";
+  label?: string;
+  class?: string;
+  aspect?: "wide" | "portrait" | "square";
+};
+
+const { cover = "royal", label, class: className = "", aspect = "wide" } = Astro.props;
+
+const palettes = {
+  royal: { base: "#191331", glow: "#4b3a96", line: "#D8B25C" },
+  gold: { base: "#2a2110", glow: "#8a6a24", line: "#F1D492" },
+  sage: { base: "#0f241f", glow: "#2f6b57", line: "#D8B25C" },
+  clay: { base: "#2a1610", glow: "#b4613f", line: "#EBD3A0" },
+  night: { base: "#0b0912", glow: "#2f2370", line: "#D8B25C" },
+} as const;
+
+const p = palettes[cover];
+const aspectClass =
+  aspect === "portrait" ? "aspect-[4/5]" : aspect === "square" ? "aspect-square" : "aspect-[16/9]";
+---
+
+<div
+  class:list={[
+    "relative overflow-hidden rounded-2xl border border-white/10",
+    aspectClass,
+    className,
+  ]}
+  style={`background: radial-gradient(120% 120% at 80% 0%, ${p.glow}cc 0%, ${p.base} 58%);`}
+  aria-hidden="true"
+>
+  <svg class="absolute inset-0 h-full w-full opacity-[0.55]" viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <pattern id={`weave-${cover}-${aspect}`} width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <path d="M0 11h22M11 0v22" stroke={p.line} stroke-opacity="0.09" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width="400" height="225" fill={`url(#weave-${cover}-${aspect})`} />
+    <g stroke={p.line} fill="none" stroke-opacity="0.3">
+      <path d="M290 18 372 100 290 182 208 100Z" />
+      <path d="M290 42 348 100 290 158 232 100Z" stroke-opacity="0.5" />
+      <circle cx="290" cy="100" r="66" stroke-dasharray="1 6" />
+      <path d="M0 188h400" stroke-opacity="0.15" />
+      <path d="M0 196h400" stroke-opacity="0.08" />
+    </g>
+    <circle cx="290" cy="100" r="7" fill={p.line} fill-opacity="0.75" />
+  </svg>
+
+  <div class="absolute inset-0 flex flex-col justify-between p-5 sm:p-6">
+    <div class="flex items-center justify-between">
+      <span class="rounded-full border border-white/20 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-white/75">
+        {label ?? "Panso Mirror"}
+      </span>
+      <span class="font-display text-sm tracking-[0.2em] text-white/55">TPPC</span>
+    </div>
+    <div class="flex items-end justify-between">
+      <p class="max-w-[10rem] font-display text-lg italic leading-tight text-white/65">
+        The Panso existence, held to the light.
+      </p>
+      <span class="font-display text-4xl text-white/20">◇</span>
+    </div>
+  </div>
+</div>

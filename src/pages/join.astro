@@ -1,0 +1,158 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+import { organs } from "../data/organs";
+
+const paths = [
+  {
+    title: "Serve as an Agent",
+    body: "Join a platform or agency and own real work in the public backlog. Agents are nominated and confirmed by PCDA leadership.",
+    action: "Write to the Committee",
+    href: `mailto:${site.email}?subject=Service%20as%20an%20Agent`,
+    note: "Volunteer or staff · Nominated & confirmed",
+  },
+  {
+    title: "Propose a backlog item",
+    body: "Bring a problem, a programme, or a piece of work the community should do. The PCC triages every proposal.",
+    action: "Submit a proposal",
+    href: site.github + "/issues/new",
+    note: "Open to any Panso person",
+  },
+  {
+    title: "Partner as a Friend",
+    body: "Offer mentorship, a professional network, a fund, or an institutional partnership. Friends hold advisory access.",
+    action: "Start a conversation",
+    href: `mailto:${site.email}?subject=Friend%20of%20the%20Committee`,
+    note: "Advisory access · No voting rights",
+  },
+  {
+    title: "Attend as a Guest",
+    body: "Observe a sprint review or a community demo. Guests attend by invitation and hold no decision rights.",
+    action: "Request an invitation",
+    href: `mailto:${site.email}?subject=Guest%20invitation`,
+    note: "By invitation only",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do I need to be in Nigeria to take part?",
+    a: "No. The Committee serves the Panso existence at home and in the diaspora. Many roles can be done remotely; demos are scheduled with timezones in mind.",
+  },
+  {
+    q: "Is membership of TPPC the same as membership of PCDA?",
+    a: "No. The two memberships are distinct and separately recorded. PCDA leadership oversees the Committee; Agents serve within it. Neither becomes the other automatically.",
+  },
+  {
+    q: "What does 'zero-access privacy' mean in practice?",
+    a: "Sensitive community data — health records, household finances, case notes — is never placed in public systems. The public portal holds public information only. Access is limited to the people who need it, for the work they are doing.",
+  },
+  {
+    q: "Can another community adopt your standard?",
+    a: "Yes. SCLA v0.0.1 is free to adopt with attribution. Write to the Committee and we will share the templates and the lessons from our first cycle.",
+  },
+  {
+    q: "How is the work funded and reported?",
+    a: "Plans and budgets are approved by PCDA leadership and reported through the public backlog and the annual general report. The Resource Management Platform stewards shared resources with auditable records.",
+  },
+];
+---
+
+<Base
+  title="Take Part"
+  description="Serve as an Agent, propose a backlog item, partner as a Friend, or attend as a Guest. There is a place in The Panso Platforms Committee for your trade, memory, time, or question."
+>
+  <section class="relative overflow-hidden bg-ink pb-20 pt-36 text-ivory lg:pb-24 lg:pt-44">
+    <div class="absolute inset-0 veil" aria-hidden="true"></div>
+    <div class="absolute inset-0 woven opacity-60" aria-hidden="true"></div>
+    <div class="shell relative">
+      <p class="eyebrow eyebrow-invert">An invitation</p>
+      <h1 class="mt-7 max-w-[17ch] font-display text-display font-light leading-[0.98] tracking-[-0.03em]">
+        Belonging is a<br /><em class="text-gold-bright">practice.</em>
+      </h1>
+      <p class="mt-8 max-w-2xl text-[1.04rem] leading-relaxed text-ivory/68">
+        Bring your trade, your memory, your time, or your question. There is a platform or agency with
+        a place for it — and a public backlog waiting for an owner.
+      </p>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href={`mailto:${site.email}`} class="btn-gold">Write to the Committee</a>
+        <a href="/lifecycle#backlog" class="btn-ghost-light">See the backlog</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell">
+      <div class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+        {paths.map((path) => (
+          <div class="flex flex-col bg-white p-7 sm:p-9">
+            <p class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-gold-deep">{path.note}</p>
+            <h2 class="mt-4 font-display text-2xl text-ink">{path.title}</h2>
+            <p class="mt-3 flex-1 text-[0.92rem] leading-relaxed text-muted">{path.body}</p>
+            <a
+              href={path.href}
+              class="link-arrow mt-7 text-sm text-royal"
+              rel={path.href.startsWith("http") ? "noopener" : undefined}
+            >
+              {path.action}
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-white py-20 lg:py-28">
+    <div class="shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <div>
+        <p class="eyebrow">Where you could serve</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.06]">Seven organs. One Committee.</h2>
+        <p class="mt-6 text-[0.95rem] leading-relaxed text-muted">
+          Each organ owns its mandate and its backlog. If you are unsure where you fit, write to the
+          Committee and we will route your offer to the right Committee Admin.
+        </p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-2">
+        {organs.map((organ) => (
+          <a href={`/platforms/${organ.slug}`} class="group flex items-start justify-between gap-4 rounded-xl border border-line bg-paper p-4 transition hover:border-gold/50 hover:bg-ivory">
+            <span>
+              <span class="block text-[0.55rem] uppercase tracking-[0.16em] text-gold-deep">{organ.code} · {organ.kind}</span>
+              <span class="mt-1 block text-sm font-medium leading-snug text-ink">{organ.name}</span>
+            </span>
+            <span class="text-gold-deep transition group-hover:translate-x-1">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-paper py-20 lg:py-28">
+    <div class="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 class="mt-6 font-display text-title font-light leading-[1.06]">Before you write.</h2>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
+        {faqs.map((faq) => (
+          <details class="group py-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4">
+              <span class="font-display text-lg text-ink">{faq.q}</span>
+              <span class="text-gold-deep transition group-open:rotate-45">+</span>
+            </summary>
+            <p class="mt-3 max-w-2xl text-[0.9rem] leading-relaxed text-muted">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-line bg-ivory py-16">
+    <div class="shell flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+      <div>
+        <p class="font-display text-2xl text-ink">Still unsure where to begin?</p>
+        <p class="mt-2 text-sm text-muted">Write one paragraph. We will find the right Committee Admin.</p>
+      </div>
+      <a href={`mailto:${site.email}?subject=Hello%20from%20the%20portal`} class="btn-ink shrink-0">{site.email}</a>
+    </div>
+  </section>
+</Base>

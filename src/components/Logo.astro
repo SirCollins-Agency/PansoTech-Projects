@@ -1,0 +1,27 @@
+---
+type Props = {
+  size?: number;
+  tone?: "gold" | "ink";
+  class?: string;
+};
+const { size = 36, tone = "gold", class: className = "" } = Astro.props;
+const stroke = tone === "gold" ? "#D8B25C" : "#221A4C";
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+  class={className}
+>
+  <rect x="3.5" y="3.5" width="57" height="57" rx="16" stroke={stroke} stroke-opacity="0.55" />
+  <rect x="12.5" y="12.5" width="39" height="39" transform="rotate(45 32 32)" stroke={stroke} stroke-width="1.5" />
+  <g stroke={stroke} stroke-width="1.5" stroke-linejoin="round">
+    <path d="M32 15 L49 32 L32 49 L15 32 Z" stroke-opacity="0.45" />
+    <path d="M32 21 L43 32 L32 43 L21 32 Z" />
+    <path d="M32 21 V43 M21 32 H43" stroke-opacity="0.6" />
+  </g>
+  <circle cx="32" cy="32" r="3.6" fill={stroke} />
+</svg>
