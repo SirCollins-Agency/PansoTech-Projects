@@ -4,7 +4,6 @@ import Base from "../layouts/Base.astro";
 import Emblem from "../components/Emblem.astro";
 import SectionHead from "../components/SectionHead.astro";
 import ArticleCard from "../components/ArticleCard.astro";
-import OrganCard from "../components/OrganCard.astro";
 import { site, values } from "../data/site";
 import { entities } from "../data/entities";
 import { organs, pillars } from "../data/organs";
@@ -144,7 +143,7 @@ const secondary = articles.filter((a) => a.id !== featured.id).slice(0, 2);
             <article class="group relative bg-paper p-6 transition-colors duration-300 hover:bg-ivory">
               <div class="flex items-start justify-between">
                 <span class="font-display text-2xl text-gold-deep/80">{entity.motif}</span>
-                <span class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted/60">
+                <span class="text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-muted">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -183,7 +182,7 @@ const secondary = articles.filter((a) => a.id !== featured.id).slice(0, 2);
 
       <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {
-          organs.map((organ, i) => (
+          organs.map((organ) => (
             <a
               href={`/platforms/${organ.slug}`}
               class="group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:-translate-y-0.5 hover:border-gold/40 hover:bg-white/[0.06]"

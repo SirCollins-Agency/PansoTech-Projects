@@ -22,7 +22,7 @@ const formatted = date.toLocaleDateString("en-GB", {
 ---
 
 <article class="group">
-  <a href={`/mirror/${slug}`} class="block">
+  <a href={`/mirror/${slug}`} class="block" aria-label={`Read: ${title}`}>
     <CoverArt cover={cover} label={category} aspect={size === "large" ? "wide" : "wide"} class="transition duration-500 group-hover:border-gold/30" />
   </a>
   <div class="mt-5 flex items-center gap-3 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-muted">
