@@ -13,6 +13,7 @@ export const site = {
   chapter: "PCDA Taraba State Chapter",
   email: "hello@pansoportal.cculture.net",
   github: "https://github.com/SirCollins-Agency/PansoTech-Projects",
+  portalVersion: "v0.0.1",
   constitutionVersion: "v0.0.4",
   standardVersion: "SCLA v0.0.1",
   locale: "en_NG",

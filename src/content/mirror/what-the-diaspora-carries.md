@@ -1,6 +1,6 @@
 ---
-title: "What the diaspora carries"
-dek: "Distance changes the accent, not the obligation. A note on belonging for Panso people living away from home."
+title: "Who we are in Diaspora"
+dek: "Distance may change the accent, not the identity. A note on belonging for Panso people living away from home."
 category: "Identity"
 author: "Panso Circle"
 authorRole: "Diaspora Correspondence"
