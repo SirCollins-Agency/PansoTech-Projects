@@ -16,13 +16,13 @@ The Panso Circle exists for that grief and for the work that follows it.
 
 ## The Reality of Belonging
 
-It is tempting to treat diaspora identity as a possession: something you have because you were born with it, and can lose by neglect. The Circle takes a more demanding view: the reality of belonging is a practice — something you do, weekly, with other people, in a way that can be seen.
+It is tempting to treat diaspora identity as a possession: something you have because you were born with it, and can lose by neglect. The Circles take a more demanding view: the reality of belonging is a practice — something you do, weekly, with other people, in a way that can be seen.
 
 That practice looks different in Abuja than in Jalingo, in London than in Toronto. But it has the same shape: gather, remember, contribute, and teach.
 
 ## Three obligations of distance
 
-**Remember accurately.** The diaspora is often the loudest keeper of tradition and the least able to check its accuracy. The Circle therefore works with the Elders and the Mirror to record stories properly, with names and permission, rather than repeating a pleasing version.
+**Remember accurately.** The diaspora is often the loudest keeper of tradition and the least able to check its accuracy. The Circles therefore work with the Elders and the Mirror to record stories properly, with names and permission, rather than repeating a pleasing version.
 
 **Contribute concretely.** Remittances matter, but they are not the only form of contribution. Time, expertise, mentorship, and professional networks are often worth more than money and are harder to send. The platforms and agencies are designed to receive all of them.
 
@@ -30,12 +30,12 @@ That practice looks different in Abuja than in Jalingo, in London than in Toront
 
 ## The return, and the returning
 
-Some will return permanently. Many will return in seasons. Some will never return, and will still be Panso. The Circle holds all three without ranking them.
+Some will return permanently. Many will return in seasons. Some will never return, and will still be Panso. The Circles hold all three without ranking them.
 
-What it asks is not relocation. It asks participation. Join a platform. Take a backlog item. Attend a demo at an hour that works in your timezone. Offer your trade to a young person who is trying to learn it.
+What they ask is not relocation. It is participation. Join a platform. Take a backlog item. Attend a demo at an hour that works in your timezone. Offer your trade to a young person who is trying to learn it.
 
 ## A circle, not a queue
 
-The Circle is not a hierarchy of the more authentic and the less. It is a gathering with a wide door. The person who left at twenty and the person who never left are both necessary to the whole.
+The Circles are not a hierarchy of the more authentic and the less. Each is a gathering with a wide door. The person who left at twenty and the person who never left are both necessary to the whole.
 
 Bring what you carry. It is already part of the inheritance.
